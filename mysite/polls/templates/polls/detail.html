@@ -1,29 +1,31 @@
 {% load static %}
+
 <!doctype html>
 <html>
   <head>
-    <title>{{ question.question_text }}</title>
-    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+    <title>Vote</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}" />
   </head>
+
   <body>
-    <h1>{{ question.question_text }}</h1>
+    <div class="container">
+      <h1>{{ question.question_text }}</h1>
 
-    {% if error_message %}
-    <p style="color: red">{{ error_message }}</p>
-    {% endif %}
+      <form action="{% url 'polls:vote' question.id %}" method="post">
+        {% csrf_token %} {% for choice in question.choice_set.all %}
+        <label class="option">
+          <input type="radio" name="choice" value="{{ choice.id }}" />
+          {{ choice.choice_text }}
+        </label>
+        <br />
+        {% endfor %}
 
-    <form action="{% url 'polls:vote' question.id %}" method="post">
-      {% csrf_token %} {% for choice in question.choice_set.all %}
-      <input
-        type="radio"
-        name="choice"
-        id="choice{{ forloop.counter }}"
-        value="{{ choice.id }}"
-      />
-      <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label
-      ><br />
-      {% endfor %}
-      <input type="submit" value="Vote" />
-    </form>
+        <button class="vote-btn">🗳 Vote</button>
+      </form>
+
+      <br />
+
+      <a class="back-btn" href="{% url 'polls:index' %}">⬅ Back</a>
+    </div>
   </body>
 </html>

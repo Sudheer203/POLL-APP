@@ -1,17 +1,42 @@
 {% load static %}
+
 <!doctype html>
 <html>
   <head>
-    <title>Results - {{ question.question_text }}</title>
-    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+    <title>Poll Results</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}" />
   </head>
+
   <body>
-    <h1>{{ question.question_text }}</h1>
-    <ul>
-      {% for choice in question.choice_set.all %}
-      <li>{{ choice.choice_text }} -- {{ choice.votes }} votes</li>
-      {% endfor %}
-    </ul>
-    <a href="{% url 'polls:index' %}">Back to polls</a>
+    <div class="container">
+      <h1 class="title">{{ question.question_text }}</h1>
+      <h3 class="subtitle">Poll Results</h3>
+
+      <ul class="results">
+        {% for choice in question.choice_set.all %}
+
+        <li class="result-item">
+          <div class="result-text">
+            {{ choice.choice_text }}
+            <span class="votes"
+              >{{ choice.votes }} vote{{ choice.votes|pluralize }}</span
+            >
+          </div>
+
+          <div class="bar">
+            {% if choice.votes > 0 %}
+            <div class="fill" style="width: {{ choice.votes }}0px;"></div>
+            {% else %}
+            <div class="fill" style="width: 0px"></div>
+            {% endif %}
+          </div>
+        </li>
+
+        {% endfor %}
+      </ul>
+      <br />
+
+      <a class="back-btn" href="{% url 'polls:index' %}">⬅ Back to Polls</a>
+    </div>
   </body>
 </html>
